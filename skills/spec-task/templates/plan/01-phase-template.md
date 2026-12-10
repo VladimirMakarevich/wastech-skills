@@ -35,4 +35,6 @@
 ## Acceptance for this phase
 
 - [ ] <observable, checkable outcome — ties to an AC where relevant>
+<!-- Only what this phase can prove on its own. A check a later phase or the final walk already makes is not
+     repeated here. -->
 - [ ] <the project's lint / build / test commands> still green.
