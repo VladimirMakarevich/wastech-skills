@@ -9,19 +9,16 @@ description: Implement a task in the project end to end.
 
 Implement the task.
 
-Strictly follow the project rules outlined in the documentation. In particular, observe the following rules:
+## Project rules
 
-- `[architecture](../../../.rules/architecture.md)`
-- `[coding-style](../../../.rules/coding-style.md)`
-- `[refactoring](../../../.rules/refactoring.md)`
-- `[git-workflow](../../../.rules/git-workflow.md)`
-- `[security](../../../.rules/security.md)`
-- `[testing](../../../.rules/testing.md)`
+Strictly follow the project's rules. Find them before writing code. Every path below is from the repository root, not from this skill's folder. Read whichever of these exist:
 
-When the task writes or changes text a user reads, the content rules apply as well:
+1. `CLAUDE.md` / `AGENTS.md`, and the rule files they point to.
+2. The rules index `.rules/README.md`, and each rule file it lists as applying to this task: always, or when the task touches what the index names.
+3. `CONTRIBUTING.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, a `docs/` folder of guidelines.
 
-- `[values-and-philosophy](../../../.rules/values-and-philosophy.md)`
-- `[tone-of-voice](../../../.rules/tone-of-voice.md)`
-- `[marketing](../../../.rules/marketing.md)`
+Whatever the files are called, look for rules on architecture, coding style, refactoring, git workflow, security, and testing. When the task writes or changes text a user reads, the content rules apply as well: values and philosophy, tone of voice, marketing.
+
+If none of these exist, follow the conventions the code around the change already follows, and say in your report that the project has no written rules. If the `init-rules` skill is installed, offer it once, at the end, to write down the conventions you followed.
 
 **Once you’ve finished the implementation, invoke the `/code-review` skill using subagents.**
