@@ -110,6 +110,14 @@ Where the project has no stated rules, follow what the codebase already does and
 `design.md`. Bias the design and plan toward **minimal, reversible** slices that preserve existing
 boundaries (KISS > YAGNI > DRY).
 
+**Every check is planned once, where it is cheapest and still conclusive.** Before a check goes into a phase or an
+acceptance criterion, ask what later step already covers it — the walk through the screens before a release, the
+manual test run, end-to-end tests, the project's gates (lint, build, tests). If a later step catches the same mistake,
+the earlier check is cut, together with any tool or mode built only to run it (a stand-in language, a throwaway
+harness, a dry-run screen). A phase's acceptance is what that phase alone can prove: its gates green, its own tests.
+An intermediate check stays only when the user agrees it is worth its cost: a mistake found there would be far more
+expensive to undo later, or the final check cannot see it at all. Name that reason in the plan next to it.
+
 ## Definition of done (for the spec itself)
 
 - The spec folder exists with every document filled (no leftover placeholder text) and each signed off ☑ in `index.md`.
@@ -127,4 +135,6 @@ boundaries (KISS > YAGNI > DRY).
 - Don't plan anything that violates a hard rule to make the task easier — raise the conflict.
 - Don't write code or run builds/migrations here — this skill produces the spec.
 - Don't leave placeholder tokens (`{{…}}`) or empty template sections in a document you've marked done.
+- Don't add a per-phase walk, a stand-in mode or a tool whose only job is to check early what a later step checks
+  anyway — once at the end is enough.
 - Don't let a visual decide anything or drift from the docs — the documents are the source, the visual follows them.
