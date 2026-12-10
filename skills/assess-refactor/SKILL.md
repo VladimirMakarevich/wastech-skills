@@ -7,11 +7,13 @@ description: Before implementing a task, decide whether the code it touches need
 
 Before implementing a feature or fix, decide whether the code it lands on should be refactored **first**. Analysis only — write no code.
 
-Judge the code against the project rules, in particular:
+Judge the code against the project rules. Every path below is from the repository root, not from this skill's folder. Read whichever of these exist:
 
-- `[refactoring](../../../.rules/refactoring.md)`
-- `[architecture](../../../.rules/architecture.md)`
-- `[testing](../../../.rules/testing.md)`
+1. `CLAUDE.md` / `AGENTS.md`, and the rule files they point to.
+2. The rules index `.rules/README.md`, and each rule file it lists as applying to this code.
+3. `CONTRIBUTING.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, a `docs/` folder of guidelines.
+
+Whatever the files are called, the rules that matter here are those on refactoring, architecture, and testing. If none of these exist, judge against the conventions the surrounding code already follows, and say so in the verdict.
 
 Stay inside the task's blast radius: the files the change edits plus the seams they call directly. Messy code outside it stays as it is.
 
