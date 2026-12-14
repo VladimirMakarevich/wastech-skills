@@ -11,6 +11,9 @@ From the root of your project:
 # pick skills interactively
 npx skills add VladimirMakarevich/wastech-skills
 
+# write down your project's rules, which spec-task and implement follow
+npx skills add VladimirMakarevich/wastech-skills --skill init-rules
+
 # one skill, for Claude Code only
 npx skills add VladimirMakarevich/wastech-skills --skill spec-task -a claude-code
 
@@ -36,10 +39,15 @@ npx skills add VladimirMakarevich/wastech-skills --skill '*' -g
 Requires Node.js 22.20+. Manual install works too: copy `skills/<name>/` into your project's
 `.claude/skills/` (or `~/.claude/skills/` for all projects).
 
+Then, once per project, run `/init-rules`. It writes the rules the other skills follow into
+`.rules/`; commit that folder so the whole team works to the same rules. The skills work without it,
+on the conventions your code already follows, but fit the project more closely with it.
+
 ## Skills
 
 | Skill | What it does |
 | --- | --- |
+| [init-rules](skills/init-rules/SKILL.md) | Writes your project's rules down in `.rules/`: an index of which rule file applies when, the lint / build / test commands, and one file per topic (architecture, coding style, testing, refactoring, git workflow, security, and content rules if users read your text). Learns them from the code and the instructions you already have, and asks only what the code can't answer. Run it again to audit the rules against the code. |
 | [spec-task](skills/spec-task/SKILL.md) | Turns a rough idea into a reviewed spec folder — problem, requirements, scope, happy path, design, acceptance criteria, definition of done, open questions — and a phased implementation plan. Co-written with you one document at a time. Learns the repository's rules and commands first, so the design fits the project. |
 | [implement](skills/implement/SKILL.md) | Builds a task or a plan phase end to end under the project's own rules: reads the rules, checks the ground with `assess-refactor`, builds with the cleanup it needs, runs lint / build / tests, and finishes with a code review. |
 | [assess-refactor](skills/assess-refactor/SKILL.md) | Before a change, decides whether the code it lands on needs a refactor first. Bounded to the change's blast radius, gated on passing tests, analysis only. |
@@ -60,12 +68,39 @@ read yours, in this order:
 3. `CONTRIBUTING.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, a `docs/` folder of guidelines.
 4. Failing all of these, the conventions your code already follows.
 
+Paths are taken from the repository root, so this works the same whether the skills are installed
+in the project or with `-g`. The rule files can be called anything: the skills look for rules on
+architecture, coding style, refactoring, testing, security, and git workflow, plus tone of voice,
+values, and marketing when a task changes text a user reads.
+
 The more precise your rules, the closer the result fits. A `.rules/README.md` that lists each rule
 file and when it applies (always, or only when touching user-facing text, the schema, etc.) is the
-most direct way to give them.
+most direct way to give them, and `/init-rules` writes one for you.
 
 `implement` runs `assess-refactor` before writing code. Install both; without it, `implement`
 falls back to a shorter built-in check.
+
+### init-rules
+
+Run `/init-rules` once per project, or ask the agent to "set up the project rules". It:
+
+1. Reads the instructions the project already has (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/`, `CONTRIBUTING.md`, …).
+2. Learns the rules the code already follows: layers and import direction, linter and formatter configs, how tests are written and run, commit style from `git log`, how secrets are loaded.
+3. Asks only what the code can't answer, such as which of two inconsistent styles is the rule, security constraints, or the tone of user-facing text. Each question comes with a recommended answer.
+4. Shows you the proposed files and their main rules, then writes them once you agree.
+
+```
+.rules/
+  README.md          the index: each rule file, when it applies, and the commands
+  architecture.md    one file per topic, only for topics the project has something to say about
+  testing.md
+  …
+```
+
+Every rule is concrete enough to check in a review, marked **MUST** or **PREFER**, and traced to
+the code or to your answer. `CLAUDE.md` / `AGENTS.md` get one line pointing to the index.
+`/init-rules audit` checks existing rules against the code: rules the code breaks, stale
+references, conventions no rule names yet.
 
 ### spec-task
 
