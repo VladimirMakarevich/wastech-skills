@@ -17,7 +17,7 @@ npx skills add VladimirMakarevich/wastech-skills --skill init-rules
 # one skill, for Claude Code only
 npx skills add VladimirMakarevich/wastech-skills --skill spec-task -a claude-code
 
-# implement together with the skill it runs first
+# implement together with the refactor check it runs on --refactor
 npx skills add VladimirMakarevich/wastech-skills --skill implement --skill assess-refactor
 
 # interview, then write the spec
@@ -39,6 +39,12 @@ npx skills add VladimirMakarevich/wastech-skills --skill '*' -g
 Requires Node.js 22.20+. Manual install works too: copy `skills/<name>/` into your project's
 `.claude/skills/` (or `~/.claude/skills/` for all projects).
 
+Treat installed skills as vendored code: don't edit them in place — change them here and run
+`npx skills update`. If your project lints or formats Markdown, exclude the installed skills
+(`.agents/skills/`, or the copies in `.claude/skills/`) from those checks: they are checked here, and
+their templates hold placeholder links on purpose. What a project needs that the skills don't know
+belongs in its rules (below), not in an edited `SKILL.md`.
+
 Then, once per project, run `/init-rules`. It writes the rules the other skills follow into
 `.rules/`; commit that folder so the whole team works to the same rules. The skills work without it,
 on the conventions your code already follows, but fit the project more closely with it.
@@ -49,19 +55,19 @@ on the conventions your code already follows, but fit the project more closely w
 | --- | --- |
 | [init-rules](skills/init-rules/SKILL.md) | Writes your project's rules down in `.rules/`: an index of which rule file applies when, the lint / build / test commands, and one file per topic (architecture, coding style, testing, refactoring, git workflow, security, and content rules if users read your text). Learns them from the code and the instructions you already have, and asks only what the code can't answer. Run it again to audit the rules against the code. |
 | [spec-task](skills/spec-task/SKILL.md) | Turns a rough idea into a reviewed spec folder — problem, requirements, scope, happy path, design, acceptance criteria, definition of done, open questions — and a phased implementation plan. Co-written with you one document at a time. Learns the repository's rules and commands first, so the design fits the project. |
-| [implement](skills/implement/SKILL.md) | Builds a task or a plan phase end to end under the project's own rules: reads the rules, checks the ground with `assess-refactor`, builds with the cleanup it needs, runs lint / build / tests, and finishes with a code review. |
+| [implement](skills/implement/SKILL.md) | Builds a task or a plan phase end to end under the project's own rules: reads the rules, works from the spec phase if there is one, builds, runs lint / build / tests, and finishes with a code review and an honest report. With `--refactor` (or `--refactor=<what to check>`) it first checks the ground with `assess-refactor`. |
 | [assess-refactor](skills/assess-refactor/SKILL.md) | Before a change, decides whether the code it lands on needs a refactor first. Bounded to the change's blast radius, gated on passing tests, analysis only. |
-| [interview](skills/interview/SKILL.md) | Interviews you about a plan or idea until you share an understanding: rounds of numbered questions over the decision tree, each with a recommended answer. Looks up facts itself, leaves the decisions to you. |
+| [interview](skills/interview/SKILL.md) | Interviews you about a plan or idea until you share an understanding: one question at a time, each with a recommended answer, digging into every answer until it is clear and hunting the edge cases itself. Reads the project's rules and looks up facts itself, leaves the decisions to you. |
 | [interview-to-spec](skills/interview-to-spec/SKILL.md) | Runs `interview`, then hands the settled decisions to `spec-task` so they land in the spec without being asked again. |
 | [visualize](skills/visualize/SKILL.md) | Shows a task, a feature, or a part of the app as an interactive page built from one `visual.json`: module cards by layer with their files and requirements, a user journey that drives a screen mockup with NEW / CHANGED marks, before/after, decision cards with pros and cons, rule chains, data model, call sequence, states, and a plan whose phases light up the modules they touch. Also writes PNG snapshots and a `visual.md` for GitHub. |
 | [mermaid-visualize](skills/mermaid-visualize/SKILL.md) | Draws a task, a feature, or a part of the app as `visual.md` with diagrams rendered to SVG and PNG: the big picture first, then views that each answer one question (user flow, screens, sequence, components, data model, states, rules, plan phases), with every element traced to the spec or to `path:line`. New, changed, and existing parts are marked in one shared visual language. |
-| [handoff](skills/handoff/SKILL.md) | Compacts the current conversation into one copy-pasteable prompt, so a fresh session can pick up the work. Invoked by you only, as `/handoff`. |
+| [handoff](skills/handoff/SKILL.md) | Compacts the current conversation into one copy-pasteable prompt, so a fresh session can pick up the work: reads the repository state, carries in full what only the chat knows, and marks what is unverified. Invoked by you only, as `/handoff`. |
 | [park](skills/park/SKILL.md) | Parks a task that isn't worth finishing now: writes a card to `docs/backlog/` with why it stopped, what's done, the decisions and their reasons, open questions, and the exact next step, and keeps the uncommitted code on a WIP branch or in a patch. `/park resume <slug>` checks what went stale since, restores the code, and continues from that step. |
 
 ### How the skills find your project's rules
 
-`spec-task`, `implement`, and `assess-refactor` carry no rules of their own about your stack. They
-read yours, in this order:
+`spec-task`, `implement`, `assess-refactor`, and `interview` carry no rules of their own about your
+stack. They read yours, in this order:
 
 1. `CLAUDE.md` / `AGENTS.md` at the repository root, and whatever rule files they point to.
 2. A rules index at `.rules/README.md`, and the rule files it lists.
@@ -77,8 +83,10 @@ The more precise your rules, the closer the result fits. A `.rules/README.md` th
 file and when it applies (always, or only when touching user-facing text, the schema, etc.) is the
 most direct way to give them, and `/init-rules` writes one for you.
 
-`implement` runs `assess-refactor` before writing code. Install both; without it, `implement`
-falls back to a shorter built-in check.
+`implement` checks the ground with `assess-refactor` only when you ask for it:
+`/implement --refactor <task>`, or `--refactor=<what to check>` to name the code. Without the flag
+it goes straight to building. Install both; without `assess-refactor`, `implement` answers the same
+question briefly itself.
 
 ### init-rules
 
@@ -100,7 +108,8 @@ Run `/init-rules` once per project, or ask the agent to "set up the project rule
 Every rule is concrete enough to check in a review, marked **MUST** or **PREFER**, and traced to
 the code or to your answer. `CLAUDE.md` / `AGENTS.md` get one line pointing to the index.
 `/init-rules audit` checks existing rules against the code: rules the code breaks, stale
-references, conventions no rule names yet.
+references, conventions no rule names yet. Rules kept elsewhere, in a folder `CLAUDE.md` /
+`AGENTS.md` point to, are audited where they are.
 
 ### spec-task
 

@@ -1,0 +1,40 @@
+name: Lint skills
+
+# Projects install these skills as vendored code and keep them out of their own gates,
+# so the skills are checked here, once, at the source.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Exit 1 means findings and exit 2 means a broken step, so a red check is never ambiguous.
+      - name: Lint Markdown
+        run: npx --yes -p @wastech-mdlint/cli@0.7.1 wastech-mdlint lint . --fail-on error
+
+      # The bundled scripts run in the user's project, so an undefined name is a crash there.
+      # window and document are allowed only where a file declares them (code run in the browser).
+      - name: Lint scripts
+        run: >-
+          npx --yes eslint@10.15.0 --no-config-lookup
+          --parser-options ecmaVersion:2024,sourceType:module
+          --global process,console,URL,setTimeout,clearTimeout,Buffer,fetch
+          --rule '{"no-undef":"error"}'
+          skills/*/scripts/*.mjs
