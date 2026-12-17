@@ -15,11 +15,13 @@
 
 | # | Phase | Delivers | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| 01 | [<name>](01-<name>.md) | <outcome> | — | ☐ |
-| 02 | [<name>](02-<name>.md) | <outcome> | 01 | ☐ |
-| 03 | [<name>](03-<name>.md) | <outcome> | 02 | ☐ |
+| 01 | <name> | <outcome> | — | ☐ |
+| 02 | <name> | <outcome> | 01 | ☐ |
+| 03 | <name> | <outcome> | 02 | ☐ |
 
-<!-- Keep phases small and independently reviewable. Prefer vertical slices that each leave the project green. -->
+<!-- Link each phase to its file (01-<name>.md) once that file exists — a link to a file not yet written
+     is a broken link. Keep phases small and independently reviewable. Prefer vertical slices that each
+     leave the project green. -->
 
 ## Cross-cutting
 

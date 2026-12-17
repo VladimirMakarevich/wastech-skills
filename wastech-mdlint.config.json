@@ -1,0 +1,23 @@
+{
+  // Documentation gate for the skills themselves. Projects install these skills as vendored code and
+  // keep them out of their own gates, so this is the one place they are checked.
+  "include": [
+    "./*.md",
+    "skills/**/*.md"
+  ],
+
+  "exclude": [
+    // Fill-in stubs the skills copy into a project: their links point at files that exist only after
+    // the copy, and their placeholders and empty cells are there on purpose.
+    "skills/*/templates/**"
+  ],
+
+  "rules": [
+    {"rule": "REF-001"},  // relative links resolve to a file
+    {"rule": "REF-002"},  // #anchors match a real heading slug
+    {"rule": "REF-003"},  // image targets resolve to a file
+    {"rule": "GRP-001"},  // no circular references between documents
+    {"rule": "CTX-001"},  // no empty or placeholder-only sections
+    {"rule": "TBL-002"}   // no empty cells in target table columns
+  ]
+}

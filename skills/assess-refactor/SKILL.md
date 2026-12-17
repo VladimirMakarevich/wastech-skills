@@ -15,7 +15,7 @@ Judge the code against the project rules. Every path below is from the repositor
 
 Whatever the files are called, the rules that matter here are those on refactoring, architecture, and testing. If none of these exist, judge against the conventions the surrounding code already follows, and say so in the verdict.
 
-Stay inside the task's blast radius: the files the change edits plus the seams they call directly. Messy code outside it stays as it is.
+Stay inside the task's blast radius: the files the change edits plus the seams they call directly. Messy code outside it stays as it is. If `implement` started you in a sub-agent, its brief is all you know of the task: read the code it names and map the rest of the radius yourself.
 
 Recommend a refactor first only when it is in the path of the change, makes the change smaller, safer or clearer, and costs less now — tests included — than building on bad ground. When in doubt, don't refactor, but name the debt you accept. A violation of a mandatory rule in the touched code is always fixed.
 

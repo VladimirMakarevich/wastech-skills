@@ -1,11 +1,11 @@
 ---
 name: interview-to-spec
-description: Interview the user relentlessly about a plan, decision, or idea with the interview skill, and then turn the settled result into a task spec folder by handing it to the spec-task skill. Use when the user wants their thinking stress-tested AND written down — "interview me and write the spec", "challenge this and document it", "interview me, then spec it out". The interview never writes code; the documentation is produced by spec-task, not here.
+description: Interview the user relentlessly about a plan, decision, or idea with the interview skill, and then turn the settled result into a task spec folder by handing it to the spec-task skill. Use when the user wants their thinking stress-tested AND written down — "interview me and write the spec", "grill me, then spec it", "challenge this and document it", "interview me, then spec it out", "проинтервьюируй меня и напиши спеку". The interview never writes code; the documentation is produced by spec-task, not here.
 ---
 
 # interview-to-spec
 
-Two phases, in order: **interview until the design tree is settled**, then **hand the settled tree to `spec-task`**, which owns the documents. This skill adds nothing to either method — its whole job is the seam between them, so nothing that was settled in the interview gets asked again or quietly lost on the way into the spec.
+Two phases, in order: **interview until every decision is settled**, then **hand the settled decisions to `spec-task`**, which owns the documents. This skill adds nothing to either method — its whole job is the seam between them, so nothing that was settled in the interview gets asked again or quietly lost on the way into the spec.
 
 Write no code in either phase.
 
@@ -13,12 +13,12 @@ Write no code in either phase.
 
 This skill runs two other skills: `interview` and `spec-task`.
 
-- If `interview` isn't installed, run its method yourself: work the design tree in rounds, each round asking every question whose prerequisites are settled, numbered, each with your recommended answer; look facts up yourself, leave only decisions to the user; stop when the frontier is empty and the user confirms shared understanding.
+- If `interview` isn't installed, run its method yourself: one question per turn, the most important open one first, each with your recommended answer; follow up until each topic is clear; read the project's rules and hunt the edge cases yourself; look facts up yourself, leave only decisions to the user; stop when no open question remains and the user confirms shared understanding.
 - If `spec-task` isn't installed, run phases 1 and 2, deliver the confirmed brief from phase 2 as the result, and tell the user that writing the spec needs the `spec-task` skill.
 
 ## Phase 1 — Interview
 
-Invoke the **`interview`** skill and run it to completion, exactly as written: rounds over the frontier of the design tree, numbered questions with your recommended answer, facts found by you (or a sub-agent) and decisions left to the user.
+Invoke the **`interview`** skill and run it to completion, exactly as written: one question per turn with your recommended answer, follow-ups until each topic is clear, facts found by you (or a sub-agent) and decisions left to the user.
 
 While interviewing, keep a running record of what gets settled — you will need it in phase 3, and it must not be reconstructed from memory at the end:
 
@@ -27,17 +27,17 @@ While interviewing, keep a running record of what gets settled — you will need
 - every **fact** you or a sub-agent found in the environment, with a `path:line` citation;
 - anything the user **deferred, excluded, or refused to decide** — this is scope fence and open-question material, not something to drop.
 
-Phase 1 ends only where `interview` says it ends: the frontier is empty and the user confirms you have reached a shared understanding. Do not start writing documents early, and do not shorten the interview because a spec is coming.
+Phase 1 ends only where `interview` says it ends: no open question remains and the user confirms you have reached a shared understanding. Do not start writing documents early, and do not shorten the interview because a spec is coming.
 
 ## Phase 2 — Confirm the handoff
 
 Before any file is created, put a short brief to the user and get an explicit go-ahead:
 
-1. **What was settled** — the design tree's resolved branches, in the user's own terms, a line each.
+1. **What was settled** — each decision, in the user's own terms, a line each.
 2. **What stayed open** — deferred decisions, unresolved trade-offs, assumptions that were accepted rather than verified.
 3. **The proposed slug** for the spec folder.
 
-If the user pushes back here, that is another round of interviewing, not an edit to the brief.
+If the user pushes back here, that means more interviewing, not an edit to the brief.
 
 ## Phase 3 — Hand it to spec-task
 
@@ -58,7 +58,7 @@ What this skill contributes is the mapping — the interview's output is not raw
 
 Then, throughout the spec:
 
-- **Never re-ask a settled question.** A decision that survived the interview goes into the document as a decision. If a document forces a genuinely new question — one the tree never reached — ask it, log it in `questions.md`, and say plainly that it is new.
+- **Never re-ask a settled question.** A decision that survived the interview goes into the document as a decision. If a document forces a genuinely new question — one the interview never reached — ask it, log it in `questions.md`, and say plainly that it is new.
 - **Carry the reasons, not just the conclusions.** A key decision without its rejected alternative is the half that goes stale first.
 - **An accepted recommendation is still the user's decision** — record it as theirs, not as yours.
 - If a settled decision turns out to violate a project rule once `spec-task` checks it against the code, that is a conflict to raise with the user, not something to silently re-decide in the document.

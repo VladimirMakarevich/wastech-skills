@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// window and document are used only inside page.evaluate / waitForFunction callbacks, which run in the browser.
+/* global window, document */
 // visualize — build visual.html, PNG snapshots, and visual.md from visual.json.
 //
 //   node build.mjs <path/to/visual.json> [--check] [--no-png]

@@ -19,8 +19,8 @@ Two marks, used the same way in every file:
 
 ## Mode
 
-- **Create** — the project has no `.rules/README.md` yet. Follow steps 1–5. If the user asked for `audit` here, say there is nothing to audit and offer Create.
-- **Audit** — `.rules/README.md` exists, or the user passed `audit`. Check the rules against the code and propose changes (see [Audit](#audit)). Never rewrite existing rules wholesale.
+- **Create** — the project has no `.rules/README.md` yet, and `CLAUDE.md` / `AGENTS.md` point to no other rule set. Follow steps 1–5. If the user asked for `audit` here, say there is nothing to audit and offer Create.
+- **Audit** — `.rules/README.md` exists, `CLAUDE.md` / `AGENTS.md` point to a rule set kept elsewhere (`.agents/rules/`, a rules folder per package), or the user passed `audit`. Check the rules against the code where they are and propose changes (see the Audit section below). Never rewrite existing rules wholesale, and don't move them into `.rules/` unless the user asks.
 
 ## Step 1 — Read what the project already says
 
